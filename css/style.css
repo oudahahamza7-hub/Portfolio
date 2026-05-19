@@ -1,0 +1,207 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+body {
+  background: #0c0e14; /* Darker base for better blending with the photo's shadows */
+  color: #e2e8f0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Image with Flip */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: #0c0e14 url('../assets/Gemini_Generated_Image_c3t6epc3t6epc3t6.png') no-repeat center center;
+  background-size: cover; /* Back to cover since 16:9 won't look overly zoomed */
+  transform: scaleX(-1); /* Horizontal Flip */
+  z-index: -3;
+}
+
+/* Overlay for Readability - Effective Dark Gradient for Text Contrast */
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(to right, rgba(12, 14, 20, 0.8) 0%, rgba(12, 14, 20, 0.4) 40%, rgba(12, 14, 20, 0.1) 100%);
+  z-index: -2;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#f59e0b, #d97706); /* Amber gradient */
+  border-radius: 20px;
+}
+
+/* Animated Background Glows - Harmonized with Image */
+.glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.1), transparent 70%); /* Warm Amber */
+  filter: blur(100px);
+  z-index: -1;
+  animation: floatGlow 12s infinite ease-in-out alternate;
+}
+
+.glow2 {
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, rgba(30, 58, 138, 0.15), transparent 70%); /* Deep Blue */
+  animation-delay: 3s;
+}
+
+@keyframes floatGlow {
+  from {
+    transform: translateY(-40px) translateX(0);
+  }
+
+  to {
+    transform: translateY(40px) translateX(60px);
+  }
+}
+
+/* Glass Effect - Higher contrast for readability */
+.glass {
+  background: rgba(10, 15, 25, 0.85); /* Slightly darker/more opaque */
+  backdrop-filter: blur(25px); /* Stronger blur for separation */
+  border: 1px solid rgba(251, 191, 36, 0.15); /* Amber border hint */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Neon Text - Brighter Gold for visibility */
+.neon-text {
+  background: linear-gradient(to right, #fcd34d, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.2));
+}
+
+/* Button - Warm Amber */
+.neon-btn {
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+  color: #0f172a;
+  font-weight: 700;
+  transition: 0.4s ease;
+  box-shadow: 0 4px 20px rgba(217, 119, 6, 0.3);
+}
+
+.neon-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 30px rgba(217, 119, 6, 0.5);
+  color: #000;
+}
+
+/* Skill Card Hover */
+.skill-card {
+  transition: 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.skill-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+/* Project Hover */
+.project-card {
+  transition: 0.4s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+/* Loading Screen */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #0c0e14;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 1s ease;
+}
+
+.loader-circle {
+  width: 80px;
+  height: 80px;
+  border: 5px solid rgba(255, 255, 255, 0.05);
+  border-top: 5px solid #f59e0b;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 1s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Particles - Warm Ember effect */
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fbbf24;
+  opacity: 0.4;
+  border-radius: 50%;
+  animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+  from {
+    transform: translateY(0px);
+  }
+
+  to {
+    transform: translateY(-100vh);
+  }
+}
+
+/* Image-based text adjustments */
+.text-gray-300 {
+  color: #cbd5e1 !important;
+}
+
+.text-gray-400 {
+  color: #94a3b8 !important;
+}
+
+.text-cyan-400 {
+  color: #fbbf24 !important; /* Amber for headings */
+}
+
+.hover\:text-cyan-400:hover {
+  color: #fbbf24 !important;
+}
+
+.border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
